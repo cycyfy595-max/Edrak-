@@ -1,0 +1,357 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, academic track, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "country": { "type": "string", "maxLength": 80 },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "stage": { "type": "string", "maxLength": 80 },
+        "institution": { "type": "string", "maxLength": 160 },
+        "facultyId": { "type": "string", "maxLength": 128 },
+        "facultyName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 120 },
+        "year": { "type": "string", "maxLength": 60 },
+        "onboardingComplete": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "memoryEnabled": { "type": "boolean" },
+        "voiceName": { "type": "string", "maxLength": 60 },
+        "voiceSpeed": { "type": "number" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "language", "createdAt", "updatedAt"]
+    },
+    "Faculty": {
+      "title": "Faculty",
+      "description": "Dynamic college/faculty definition editable from Admin Dashboard.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "descriptionAr": { "type": "string", "maxLength": 600 },
+        "descriptionEn": { "type": "string", "maxLength": 600 },
+        "accent": { "type": "string", "enum": ["teal", "purple", "gold", "cyan", "emerald", "blue"] },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "departments": { "type": "array" },
+        "defaultCourses": { "type": "array" },
+        "tools": { "type": "array" },
+        "references": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameAr", "nameEn", "accent", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Student enrolled course.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "code": { "type": "string", "maxLength": 40 },
+        "instructor": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "syllabus": { "type": "string", "maxLength": 4000 },
+        "lecturesCount": { "type": "number" },
+        "progress": { "type": "number" },
+        "color": { "type": "string", "maxLength": 30 },
+        "chapters": { "type": "array" },
+        "references": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "progress", "createdAt", "updatedAt"]
+    },
+    "Lecture": {
+      "title": "Lecture",
+      "description": "Course lecture with notes, timestamps, transcript, and summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mediaType": { "type": "string", "enum": ["video", "audio", "pdf", "text"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "durationMin": { "type": "number" },
+        "lastPositionSec": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 8000 },
+        "transcript": { "type": "string", "maxLength": 20000 },
+        "summary": { "type": "string", "maxLength": 8000 },
+        "bookmarks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "courseId", "title", "mediaType", "completed", "createdAt", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Quiz attempt or generated practice exam.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["practice", "formal"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "durationMin": { "type": "number" },
+        "questions": { "type": "array" },
+        "answers": { "type": "array" },
+        "score": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "feedback": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "difficulty", "status", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Planner task linked to a course and schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["study", "lecture", "review", "exam", "assignment"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "timeLabel": { "type": "string", "maxLength": 40 },
+        "durationMin": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "kind", "priority", "dueDate", "completed", "createdAt", "updatedAt"]
+    },
+    "LibraryItem": {
+      "title": "LibraryItem",
+      "description": "Student library item metadata and text notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["book", "pdf", "lecture", "summary", "research", "image", "audio", "note"] },
+        "folder": { "type": "string", "maxLength": 80 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "favorite": { "type": "boolean" },
+        "contentPreview": { "type": "string", "maxLength": 20000 },
+        "fileSizeLabel": { "type": "string", "maxLength": 40 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "pageCount": { "type": "number" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "favorite", "createdAt", "updatedAt"]
+    },
+    "AtharSession": {
+      "title": "AtharSession",
+      "description": "Saved ATHAR tutoring session and transcript.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mode": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
+        "facultyName": { "type": "string", "maxLength": 120 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "messagesCount": { "type": "number" },
+        "lastSummary": { "type": "string", "maxLength": 2000 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "createdAt", "updatedAt"]
+    },
+    "AtharMessage": {
+      "title": "AtharMessage",
+      "description": "Single message inside an ATHAR conversation session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "athar"] },
+        "text": { "type": "string", "maxLength": 24000 },
+        "followUpQuestion": { "type": "string", "maxLength": 600 },
+        "sourceNote": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "sources": { "type": "array" },
+        "whiteboardCommands": { "type": "array" },
+        "feedback": { "type": "string", "enum": ["up", "down"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "text", "createdAt"]
+    },
+    "SavedTool": {
+      "title": "SavedTool",
+      "description": "Custom study tool generated by Smart Builder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kind": { "type": "string", "maxLength": 60 },
+        "prompt": { "type": "string", "maxLength": 1000 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "kind", "content", "createdAt", "updatedAt"]
+    },
+    "AtharMemory": {
+      "title": "AtharMemory",
+      "description": "Student educational memory used by ATHAR.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedLessons": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "strengths": { "type": "array" },
+        "lastStoppedTopic": { "type": "string", "maxLength": 300 },
+        "preferredStyle": { "type": "string", "maxLength": 80 },
+        "studyHoursTotal": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community learning post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorFaculty": { "type": "string", "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["post", "question", "resource"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "attachmentLabel": { "type": "string", "maxLength": 200 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "kind", "body", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "CommunityComment": {
+      "title": "CommunityComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "body", "createdAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Study group organized by faculty or course.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "faculty": { "type": "string", "maxLength": 120 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 800 },
+        "membersCount": { "type": "number" },
+        "nextSession": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "name", "membersCount", "createdAt", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Reported community content for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["post", "comment", "group"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents."
+    },
+    "/faculties/{facultyId}": {
+      "schema": { "$ref": "#/entities/Faculty" },
+      "description": "Dynamic faculties catalog editable by admins."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Courses owned by a student."
+    },
+    "/users/{userId}/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/Lecture" },
+      "description": "Lectures owned by a student."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Quizzes and attempts owned by a student."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Study planner tasks owned by a student."
+    },
+    "/users/{userId}/libraryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LibraryItem" },
+      "description": "Smart library items owned by a student."
+    },
+    "/users/{userId}/atharSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AtharSession" },
+      "description": "ATHAR tutoring sessions owned by a student."
+    },
+    "/users/{userId}/atharSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AtharMessage" },
+      "description": "Persistent conversation messages inside each ATHAR session."
+    },
+    "/users/{userId}/savedTools/{toolId}": {
+      "schema": { "$ref": "#/entities/SavedTool" },
+      "description": "Custom tools created with Smart Builder."
+    },
+    "/users/{userId}/memory/{docId}": {
+      "schema": { "$ref": "#/entities/AtharMemory" },
+      "description": "ATHAR educational memory owned by a student."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community learning feed posts."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityComment" },
+      "description": "Comments under community posts."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Collaborative study groups."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports visible to admins only."
+    }
+  }
+}

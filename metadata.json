@@ -1,0 +1,6 @@
+{
+  "name": "EDRAK | إدراك",
+  "description": "منصة تعليمية ذكية شاملة مع المدرس الذكي أثَر (ATHAR) — شرح صوتي مباشر، سبورة تفاعلية، وتحليل ملفات ومقررات حسب كل كلية وتخصص.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
